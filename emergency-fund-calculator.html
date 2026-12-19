@@ -1,0 +1,34 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Emergency Fund Calculator: How Much Do You Need? | Zin Printables</title><meta name="description" content="Free emergency fund calculator. Enter your monthly essential expenses and see your 3- and 6-month emergency fund target and how long it takes to save it."><link rel="canonical" href="https://zinzou1.github.io/emergency-fund-calculator.html">
+<meta property="og:title" content="Emergency Fund Calculator: How Much Do You Need? | Zin Printables"><meta property="og:description" content="Free emergency fund calculator. Enter your monthly essential expenses and see your 3- and 6-month emergency fund target and how long it takes to save it."><meta property="og:type" content="website">
+<style>*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;color:#2f2a26;background:#fbf8f3;line-height:1.6}
+a{color:#7a4f38}header,footer{background:#fff;border-bottom:1px solid #eee3d6}footer{border-top:1px solid #eee3d6;border-bottom:0;margin-top:3em;font-size:.9em;color:#776}
+.w{max-width:960px;margin:0 auto;padding:1em 1.2em}.logo{font-size:1.4em;text-decoration:none;color:#2f2a26}.logo b{color:#7a4f38}
+nav a{margin-left:1em;font-family:Arial,sans-serif;font-size:.9em}h1{font-weight:normal;font-size:2em;line-height:1.25;margin:.6em 0 .3em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.2em}.card{background:#fff;border:1px solid #eee3d6;border-radius:10px;padding:1em;text-decoration:none;color:inherit}
+.card img{width:100%;border:1px solid #eee;border-radius:4px}.card h2{font-size:1.1em;font-weight:normal;margin:.5em 0}.tag{font-family:Arial,sans-serif;font-size:.75em;letter-spacing:.1em;text-transform:uppercase;color:#a08670}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:2em;align-items:start}@media(max-width:720px){.two{grid-template-columns:1fr}}
+.sample{width:100%;border:1px solid #e5dccf;box-shadow:0 6px 20px rgba(0,0,0,.08)}.btn{display:inline-block;padding:.8em 1.4em;border-radius:8px;text-decoration:none;font-family:Arial,sans-serif;font-weight:bold;margin:.3em 0}
+.dl{background:#fff;border:2px solid #7a4f38;color:#7a4f38}.buy{background:#7a4f38;color:#fff}.box{background:#fff;border:1px solid #eee3d6;border-radius:10px;padding:1.2em;margin-top:1.5em}
+ul{padding-left:1.2em}.small{font-size:.85em;color:#776}</style></head><body><header><div class="w"><a class="logo" href="/">Zin <b>Printables</b></a>
+<nav style="float:right;margin-top:.4em"><a href="/">Free printables</a><a href="/debt-snowball-calculator.html">Debt calculator</a><a href="https://ydanx.gumroad.com">Shop</a></nav></div></header>
+<main class="w"><p class="tag">Free tool</p><h1>Emergency Fund Calculator: How Much Do You Need?</h1><div style="max-width:720px">
+<p>An emergency fund covers your <b>essential</b> costs (housing, food, utilities, insurance, transport, minimum debt payments) for 3-6 months if your income stops.</p>
+<div class="box"><p>Essential expenses per month: $ <input id="e" type="number" value="2200" style="width:7em"></p>
+<p>Already saved: $ <input id="s" type="number" value="500" style="width:7em"> &nbsp; I can save per month: $ <input id="m" type="number" value="250" style="width:6em"></p>
+<p>Months of cover: <select id="k"><option>3</option><option selected>6</option><option>9</option><option>12</option></select>
+<button class="btn buy" onclick="calc()" style="border:0;cursor:pointer">Calculate</button></p></div>
+<div id="out" class="box"></div>
+<script>
+function calc(){const e=+document.getElementById('e').value,s=+document.getElementById('s').value,m=+document.getElementById('m').value,k=+document.getElementById('k').value;
+ const goal=e*k,left=Math.max(0,goal-s),months=m>0?Math.ceil(left/m):Infinity,d=new Date();d.setMonth(d.getMonth()+(isFinite(months)?months:0));
+ document.getElementById('out').innerHTML='<h2 style="font-weight:normal;margin-top:0">Your target: <b>$'+goal.toLocaleString()+'</b></h2>'+
+ '<p>Still to save: <b>$'+left.toLocaleString()+'</b>. '+(left==0?'You are already there!':isFinite(months)?'At $'+m+' a month you reach it in <b>'+months+' months</b> (around '+d.toLocaleString('en-US',{month:'long',year:'numeric'})+').':'Add a monthly amount to see your date.')+'</p>'+
+ '<p>Starter goal: <b>$1,000</b> first, then 1 month ($'+e.toLocaleString()+'), then 3 months ($'+(e*3).toLocaleString()+').</p>';}
+calc();
+</script>
+<h2 style="font-weight:normal">3 months or 6 months?</h2>
+<p>3 months is fine with a stable job and two incomes. Aim for 6 months or more if you are self-employed, have one income, or have kids. Keep the money in a separate high-yield savings account: easy to reach, but not in your everyday account.</p>
+</div><div class="box"><div class="two"><div><img class="sample" src="/free-printable-monthly-budget-planner.jpg" alt="Free Printable Monthly Budget Planner 2027"></div>
+<div><b>Free printable: Monthly Budget worksheet</b><p>A simple one-page monthly budget: income, fixed and variable expenses, planned vs actual, and what is left over. Print one for every month and finally see where your money goes.</p><a class="btn dl" href="/free-printable-monthly-budget-planner.jpg" download>Download it free</a>
+<p>Want every page? The complete planner is $7 (US Letter + A4 PDF, instant download).</p><a class="btn buy" href="https://ydanx.gumroad.com/l/budget-planner-2027">Get the full planner - $7</a></div></div></div></main><footer><div class="w">Free printables for personal use. Full planners are sold as instant PDF downloads on <a href="https://ydanx.gumroad.com">our Gumroad shop</a>.<br>&copy; 2026 Zin Printables</div></footer></body></html>
