@@ -1,0 +1,102 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your 2026 Life Receipt: Your Year, Printed Like a Shopping Receipt</title><meta name="description" content="Turn your 2026 into a receipt: heartbeats, coffees, hours on your phone, steps, sleep and the distance you travelled around the sun. Free, private, and ready to share as a story image."><link rel="canonical" href="https://zinzou1.github.io/2026-life-receipt.html">
+<meta property="og:title" content="Your 2026 Life Receipt"><meta property="og:description" content="Your year printed like a shopping receipt. Make yours in 20 seconds.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://zinzou1.github.io/2026-life-receipt.html"><meta property="og:image" content="https://zinzou1.github.io/life-receipt-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#1d1b2f;color:#f4f1ea}
+.w{max-width:1000px;margin:0 auto;padding:1.2em}a{color:#ffd166}
+h1{font-family:Georgia,serif;font-weight:normal;font-size:2.3em;line-height:1.15;margin:.4em 0 .2em}h1 b{color:#ffd166;font-weight:normal}
+.lead{color:#c9c4d8;font-size:1.05em;margin:0 0 1.2em}
+.app{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.6em;align-items:start}
+@media(max-width:760px){.app{grid-template-columns:1fr}h1{font-size:1.8em}}
+form{background:#2a2742;border-radius:14px;padding:1.2em}
+label{display:block;font-size:.9em;color:#c9c4d8;margin:.8em 0 .3em}
+input,select{width:100%;padding:.7em;border-radius:8px;border:1px solid #47425f;background:#1d1b2f;color:#fff;font-size:1em}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:.8em}
+button,.b{display:inline-block;width:100%;padding:.9em;border:0;border-radius:10px;font-weight:bold;font-size:1.05em;cursor:pointer;margin-top:1em;text-align:center;text-decoration:none}
+.go{background:#ffd166;color:#1d1b2f}.sec{background:#3a3658;color:#fff}
+#prev{width:100%;max-width:420px;display:block;margin:0 auto;border-radius:12px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.acts{max-width:420px;margin:0 auto}.small{font-size:.85em;color:#a9a3bd}
+.more{background:#2a2742;border-radius:14px;padding:1.2em;margin-top:2em}.more a{display:block;margin:.4em 0}
+</style></head><body><div class="w">
+<p class="small"><a href="/">Zin Printables</a> &middot; free tools</p>
+<h1>Your <b>2026</b>, printed as a receipt</h1>
+<p class="lead">How many heartbeats, coffees and phone hours did your year cost? Fill in a few things and get your receipt, ready for your story. Everything stays on your device.</p>
+<div class="app"><form id="f" onsubmit="make();return false">
+<label for="nm">Your first name (printed on top)</label><input id="nm" maxlength="18" placeholder="Alex">
+<label for="bd">Birthday</label><input id="bd" type="date" value="2000-06-15" min="1920-01-01" max="2026-12-31" required>
+<div class="row"><div><label for="sl">Sleep per night (hours)</label><input id="sl" type="number" value="7" min="0" max="16" step="0.5" required></div>
+<div><label for="cf">Coffees or teas per day</label><input id="cf" type="number" value="2" min="0" max="20" step="0.5" required></div></div>
+<div class="row"><div><label for="sc">Phone screen time per day (hours)</label><input id="sc" type="number" value="4" min="0" max="20" step="0.5" required></div>
+<div><label for="st">Steps per day</label><input id="st" type="number" value="6000" min="0" max="60000" step="100" required></div></div>
+<label for="mo">Your 2026 in one word</label><select id="mo">
+<option>Growth</option><option>Chaos</option><option>Healing</option><option>Survived</option><option>Adventure</option><option>Love</option><option>Hustle</option><option>Peace</option><option>Plot twist</option><option>Main character</option></select>
+<button class="go" type="submit">Print my receipt</button>
+<p class="small">Nothing you type is sent anywhere: the receipt is drawn in your browser.</p></form>
+<div><canvas id="cv" width="1080" height="1920" style="display:none"></canvas><img id="prev" alt="Your 2026 life receipt">
+<div class="acts"><button class="go" id="sh" type="button" onclick="shareIt()">Share to story</button>
+<a class="b sec" id="dl" download="my-2026-life-receipt.png">Download image</a>
+<button class="sec" type="button" onclick="copyLink()" id="cp">Copy link for friends</button></div></div></div>
+<div class="more"><b>Make 2027 count</b><p class="small">Turn the receipt into a plan: free tools and printables for next year.</p>
+<a href="/free-printable-goal-planner-life-wheel.html">Free goal planner page (life wheel)</a>
+<a href="/52-week-savings-challenge.html">52-week savings challenge calculator</a>
+<a href="/50-30-20-budget-calculator.html">50/30/20 budget calculator</a>
+<a href="https://ydanx.gumroad.com/l/goal-planner-2027">The full 2027 Goal Planner (16 pages)</a></div>
+<p class="small" style="margin-top:2em">Numbers are fun estimates from averages: about 72 heartbeats and 15 breaths a minute, 0.75 m per step, 940 million km for one trip around the sun. 2026 had 13 full moons, including a blue moon on May 31.</p>
+</div>
+<script>
+const W=1080,H=1920,cv=document.getElementById('cv'),x=cv.getContext('2d');
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+function seed(s){let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return()=>((h=Math.imul(h^(h>>>15),2246822507)>>>0)/4294967296)}
+function data(){
+ const nm=(document.getElementById('nm').value||'').trim().slice(0,18),bd=new Date(document.getElementById('bd').value+'T12:00:00');
+ const sl=+document.getElementById('sl').value,cf=+document.getElementById('cf').value,sc=+document.getElementById('sc').value,st=+document.getElementById('st').value;
+ const y0=new Date('2026-01-01T00:00:00'),y1=new Date('2027-01-01T00:00:00');
+ const start=bd>y0?bd:y0,days=Math.max(1,Math.round((y1-start)/864e5));
+ const alive=Math.max(1,Math.round((y1-bd)/864e5)),age=Math.max(0,2026-bd.getFullYear());
+ return {nm,days,alive,age,mo:document.getElementById('mo').value,
+  rows:[['DAYS LIVED IN 2026',fmt(days)],['SUNRISES',fmt(days)],['FULL MOONS (incl. 1 blue)',days>=365?'13':fmt(days/29.53)],
+   ['HEARTBEATS',fmt(days*72*1440)],['BREATHS',fmt(days*15*1440)],['HOURS ASLEEP',fmt(days*sl)],['DREAMS (approx.)',fmt(days*sl/1.5)],
+   ['COFFEES / TEAS',fmt(days*cf)],['HOURS ON YOUR PHONE',fmt(days*sc)],['  = FULL DAYS ON PHONE',(days*sc/24).toFixed(1)],
+   ['STEPS',fmt(days*st)],['  = KM WALKED',fmt(days*st*0.00075)],['KM AROUND THE SUN',fmt(940e6*days/365.25)]]};
+}
+function zig(y,up){x.beginPath();x.moveTo(90,y);for(let i=0;i<=30;i++)x.lineTo(90+i*30,y+(i%2?(up?-18:18):0));x.lineTo(990,y);x.closePath();x.fill()}
+function draw(){
+ const d=data(),r=seed(d.nm+d.alive+d.mo);
+ const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#ffd166');g.addColorStop(.5,'#ef767a');g.addColorStop(1,'#7d5ba6');x.fillStyle=g;x.fillRect(0,0,W,H);
+ x.save();x.shadowColor='rgba(0,0,0,.35)';x.shadowBlur=40;x.shadowOffsetY=20;x.fillStyle='#fbf8f1';x.fillRect(90,110,900,1730);x.restore();
+ x.fillStyle='#fbf8f1';zig(110,true);zig(1840,false);
+ x.fillStyle='#222';x.textAlign='center';const M='"Courier New",Courier,monospace';
+ x.font='bold 64px '+M;x.fillText('LIFE RECEIPT',540,230);
+ x.font='34px '+M;x.fillText('YEAR 2026 \u00b7 NO REFUNDS',540,285);
+ x.font='30px '+M;x.fillText(d.nm?('CUSTOMER: '+d.nm.toUpperCase()):'CUSTOMER: YOU',540,340);
+ x.fillText('AGE '+d.age+' \u00b7 DAY #'+fmt(d.alive)+' OF YOUR LIFE',540,385);
+ const dash=y=>{x.font='30px '+M;x.textAlign='center';x.fillText('-'.repeat(46),540,y)};dash(430);
+ x.font='31px '+M;let y=470;
+ for(const [k,v] of d.rows){x.textAlign='left';x.fillText(k,130,y);x.textAlign='right';x.fillText(v,950,y);y+=52}
+ dash(y-12);y+=40;
+ x.font='bold 40px '+M;x.textAlign='left';x.fillText('TOTAL',130,y);x.textAlign='right';x.fillText('1 YEAR',950,y);y+=56;
+ x.font='31px '+M;x.textAlign='left';x.fillText('PAID WITH',130,y);x.textAlign='right';x.fillText(d.mo.toUpperCase(),950,y);y+=50;
+ x.textAlign='left';x.fillText('CHANGE DUE',130,y);x.textAlign='right';x.fillText('365 NEW DAYS',950,y);y+=30;
+ dash(y+20);y+=60;
+ x.strokeStyle='#222';x.setLineDash([12,8]);x.lineWidth=3;x.strokeRect(150,y,780,130);x.setLineDash([]);
+ x.textAlign='center';x.font='bold 36px '+M;x.fillText('COUPON \u00b7 VALID ALL 2027',540,y+55);x.font='30px '+M;x.fillText('GOOD FOR: 1 FRESH START',540,y+100);
+ y+=180;let bx=170;while(bx<910){const w=2+Math.floor(r()*7);x.fillRect(bx,y,w,90);bx+=w+2+Math.floor(r()*6)}
+ x.font='26px '+M;x.fillText(String(Math.floor(r()*9e11)+1e11).replace(/(\d{4})/g,'$1 ').trim(),540,y+130);
+ x.font='bold 30px '+M;x.fillText('THANK YOU FOR LIVING 2026',540,y+190);
+ x.font='26px '+M;x.fillText('make yours: zinzou1.github.io/2026-life-receipt',540,y+232);
+ const url=cv.toDataURL('image/png');document.getElementById('prev').src=url;document.getElementById('dl').href=url;
+}
+function make(){draw();if(innerWidth<760)document.getElementById('prev').scrollIntoView({behavior:'smooth'})}
+async function shareIt(){
+ const b=document.getElementById('sh');
+ try{const blob=await new Promise(r=>cv.toBlob(r,'image/png'));const file=new File([blob],'my-2026-life-receipt.png',{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'My 2026 Life Receipt',text:'My 2026 as a receipt. Make yours: '+location.origin+location.pathname});return}
+ }catch(e){if(e&&e.name==='AbortError')return}
+ document.getElementById('dl').click();b.textContent='Saved: post it from your photos';
+}
+function copyLink(){const u=location.origin+location.pathname,b=document.getElementById('cp');
+ (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>b.textContent='Link copied!',()=>{prompt('Copy this link:',u)})}
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(draw);
+</script></body></html>
