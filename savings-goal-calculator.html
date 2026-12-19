@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Savings Goal Calculator: How Much to Save per Week or Month | Zin Printables</title><meta name="description" content="Free savings goal calculator. Enter your goal, what you have saved and your deadline, and see how much to save per month, per week and per day."><link rel="canonical" href="https://zinzou1.github.io/savings-goal-calculator.html">
+<meta property="og:title" content="Savings Goal Calculator: How Much to Save per Week or Month | Zin Printables"><meta property="og:description" content="Free savings goal calculator. Enter your goal, what you have saved and your deadline, and see how much to save per month, per week and per day."><meta property="og:type" content="website">
+<style>*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;color:#2f2a26;background:#fbf8f3;line-height:1.6}
+a{color:#7a4f38}header,footer{background:#fff;border-bottom:1px solid #eee3d6}footer{border-top:1px solid #eee3d6;border-bottom:0;margin-top:3em;font-size:.9em;color:#776}
+.w{max-width:960px;margin:0 auto;padding:1em 1.2em}.logo{font-size:1.4em;text-decoration:none;color:#2f2a26}.logo b{color:#7a4f38}
+nav a{margin-left:1em;font-family:Arial,sans-serif;font-size:.9em}h1{font-weight:normal;font-size:2em;line-height:1.25;margin:.6em 0 .3em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.2em}.card{background:#fff;border:1px solid #eee3d6;border-radius:10px;padding:1em;text-decoration:none;color:inherit}
+.card img{width:100%;border:1px solid #eee;border-radius:4px}.card h2{font-size:1.1em;font-weight:normal;margin:.5em 0}.tag{font-family:Arial,sans-serif;font-size:.75em;letter-spacing:.1em;text-transform:uppercase;color:#a08670}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:2em;align-items:start}@media(max-width:720px){.two{grid-template-columns:1fr}}
+.sample{width:100%;border:1px solid #e5dccf;box-shadow:0 6px 20px rgba(0,0,0,.08)}.btn{display:inline-block;padding:.8em 1.4em;border-radius:8px;text-decoration:none;font-family:Arial,sans-serif;font-weight:bold;margin:.3em 0}
+.dl{background:#fff;border:2px solid #7a4f38;color:#7a4f38}.buy{background:#7a4f38;color:#fff}.box{background:#fff;border:1px solid #eee3d6;border-radius:10px;padding:1.2em;margin-top:1.5em}
+ul{padding-left:1.2em}.small{font-size:.85em;color:#776}</style></head><body><header><div class="w"><a class="logo" href="/">Zin <b>Printables</b></a>
+<nav style="float:right;margin-top:.4em"><a href="/">Free printables</a><a href="/debt-snowball-calculator.html">Debt calculator</a><a href="https://ydanx.gumroad.com">Shop</a></nav></div></header>
+<main class="w"><p class="tag">Free tool</p><h1>Savings Goal Calculator: How Much to Save per Week or Month</h1><div style="max-width:720px">
+<p>Saving for a holiday, an emergency fund, Christmas or a car? Enter the numbers and see exactly how much to put aside.</p>
+<div class="box">
+<p>My goal: $ <input id="g" type="number" value="3000" style="width:8em"> &nbsp; Already saved: $ <input id="s" type="number" value="250" style="width:7em"></p>
+<p>Deadline: <input id="d" type="date"> &nbsp; Interest on savings (optional, % per year): <input id="r" type="number" value="0" step="0.1" style="width:5em"></p>
+<button class="btn buy" onclick="calc()" style="border:0;cursor:pointer">Calculate</button></div>
+<div id="out" class="box" style="display:none"></div>
+<script>
+const dd=document.getElementById('d'),n=new Date();n.setMonth(n.getMonth()+12);dd.value=n.toISOString().slice(0,10);
+function calc(){const g=+document.getElementById('g').value,s=+document.getElementById('s').value,r=(+document.getElementById('r').value||0)/1200;
+ const days=Math.max(1,Math.round((new Date(dd.value)-new Date())/864e5)),months=Math.max(1,days/30.44),need=Math.max(0,g-s);
+ let pm=r>0?(need-s*(Math.pow(1+r,months)-1))/((Math.pow(1+r,months)-1)/r):need/months;pm=Math.max(0,pm);
+ const o=document.getElementById('out');o.style.display='block';
+ o.innerHTML='<h2 style="font-weight:normal;margin-top:0">Save <b>$'+pm.toFixed(2)+' per month</b></h2><p>That is <b>$'+(pm*12/52).toFixed(2)+' per week</b> or <b>$'+(pm*12/365).toFixed(2)+' per day</b>, for '+Math.round(months)+' months ('+days+' days).</p>'+
+ '<p>'+(need<=0?'You have already reached your goal!':'You still need $'+need.toFixed(0)+'.')+'</p>';}
+</script>
+<h2 style="font-weight:normal">Make it automatic</h2>
+<p>Set up an automatic transfer for the day after payday, before you can spend it. Then track it on paper: a savings tracker you colour in is surprisingly motivating, especially for kids and couples saving together.</p>
+</div><div class="box"><div class="two"><div><img class="sample" src="/free-printable-monthly-budget-planner.jpg" alt="Free Printable Monthly Budget Planner 2027"></div>
+<div><b>Free printable: Monthly Budget worksheet</b><p>A simple one-page monthly budget: income, fixed and variable expenses, planned vs actual, and what is left over. Print one for every month and finally see where your money goes.</p><a class="btn dl" href="/free-printable-monthly-budget-planner.jpg" download>Download it free</a>
+<p>Want every page? The complete planner is $7 (US Letter + A4 PDF, instant download).</p><a class="btn buy" href="https://ydanx.gumroad.com/l/budget-planner-2027">Get the full planner - $7</a></div></div></div></main><footer><div class="w">Free printables for personal use. Full planners are sold as instant PDF downloads on <a href="https://ydanx.gumroad.com">our Gumroad shop</a>.<br>&copy; 2026 Zin Printables</div></footer></body></html>
