@@ -1,0 +1,54 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Debt Snowball Calculator: See Your Debt-Free Date | Zin Printables</title><meta name="description" content="Free debt snowball and debt avalanche calculator. Enter your debts and extra payment and see the month you become debt free and the interest you save."><link rel="canonical" href="https://zinzou1.github.io/debt-snowball-calculator.html">
+<meta property="og:title" content="Debt Snowball Calculator: See Your Debt-Free Date | Zin Printables"><meta property="og:description" content="Free debt snowball and debt avalanche calculator. Enter your debts and extra payment and see the month you become debt free and the interest you save."><meta property="og:type" content="website">
+<style>*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;color:#2f2a26;background:#fbf8f3;line-height:1.6}
+a{color:#7a4f38}header,footer{background:#fff;border-bottom:1px solid #eee3d6}footer{border-top:1px solid #eee3d6;border-bottom:0;margin-top:3em;font-size:.9em;color:#776}
+.w{max-width:960px;margin:0 auto;padding:1em 1.2em}.logo{font-size:1.4em;text-decoration:none;color:#2f2a26}.logo b{color:#7a4f38}
+nav a{margin-left:1em;font-family:Arial,sans-serif;font-size:.9em}h1{font-weight:normal;font-size:2em;line-height:1.25;margin:.6em 0 .3em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.2em}.card{background:#fff;border:1px solid #eee3d6;border-radius:10px;padding:1em;text-decoration:none;color:inherit}
+.card img{width:100%;border:1px solid #eee;border-radius:4px}.card h2{font-size:1.1em;font-weight:normal;margin:.5em 0}.tag{font-family:Arial,sans-serif;font-size:.75em;letter-spacing:.1em;text-transform:uppercase;color:#a08670}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:2em;align-items:start}@media(max-width:720px){.two{grid-template-columns:1fr}}
+.sample{width:100%;border:1px solid #e5dccf;box-shadow:0 6px 20px rgba(0,0,0,.08)}.btn{display:inline-block;padding:.8em 1.4em;border-radius:8px;text-decoration:none;font-family:Arial,sans-serif;font-weight:bold;margin:.3em 0}
+.dl{background:#fff;border:2px solid #7a4f38;color:#7a4f38}.buy{background:#7a4f38;color:#fff}.box{background:#fff;border:1px solid #eee3d6;border-radius:10px;padding:1.2em;margin-top:1.5em}
+ul{padding-left:1.2em}.small{font-size:.85em;color:#776}</style></head><body><header><div class="w"><a class="logo" href="/">Zin <b>Printables</b></a>
+<nav style="float:right;margin-top:.4em"><a href="/">Free printables</a><a href="/debt-snowball-calculator.html">Debt calculator</a><a href="https://ydanx.gumroad.com">Shop</a></nav></div></header>
+<main class="w"><p class="tag">Free tool</p><h1>Debt Snowball Calculator: See Your Debt-Free Date</h1><div style="max-width:720px">
+<p>Enter each debt, its interest rate and minimum payment, plus any extra you can pay every month. The calculator pays the minimums, then throws all the extra at one debt at a time: the <b>smallest balance first</b> (snowball) or the <b>highest interest first</b> (avalanche).</p>
+<div class="box"><table id="debts" style="width:100%;border-collapse:collapse">
+<tr><th style="text-align:left">Debt name</th><th>Balance ($)</th><th>Interest (% APR)</th><th>Minimum ($/month)</th></tr></table>
+<p><a href="#" onclick="addRow();return false">+ add another debt</a></p>
+<p>Extra payment each month: $ <input id="extra" type="number" value="100" style="width:7em"> &nbsp;
+Method: <select id="method"><option value="snow">Snowball (smallest balance first)</option><option value="aval">Avalanche (highest interest first)</option></select></p>
+<button class="btn buy" onclick="calc()" style="border:0;cursor:pointer">Calculate my debt-free date</button></div>
+<div id="out" class="box" style="display:none"></div>
+<script>
+const rows=[['Credit card',3500,22.9,90],['Car loan',8200,6.5,240],['Store card',900,26,35]];
+function addRow(r){r=r||['',0,0,0];const t=document.getElementById('debts'),tr=t.insertRow();
+r.forEach((v,i)=>{const c=tr.insertCell();c.innerHTML='<input '+(i?'type=number step=any':'')+' value="'+v+'" style="width:100%">'});}
+rows.forEach(addRow);
+function calc(){
+ const t=document.getElementById('debts');let d=[];
+ for(let i=1;i<t.rows.length;i++){const v=[...t.rows[i].querySelectorAll('input')].map(x=>x.value);
+  const b=parseFloat(v[1])||0;if(b>0)d.push({n:v[0]||('Debt '+i),b:b,r:(parseFloat(v[2])||0)/1200,m:parseFloat(v[3])||0,done:0});}
+ if(!d.length)return;const extra=parseFloat(document.getElementById('extra').value)||0,av=document.getElementById('method').value=='aval';
+ const run=(ex)=>{let D=d.map(x=>Object.assign({},x)),mo=0,int=0;const budget=D.reduce((s,x)=>s+x.m,0)+ex;
+  while(D.some(x=>x.b>0.005)&&mo<600){mo++;let left=budget;
+   D.forEach(x=>{if(x.b>0){const i=x.b*x.r;int+=i;x.b+=i;}});
+   D.forEach(x=>{if(x.b>0){const p=Math.min(x.m,x.b);x.b-=p;left-=p;}});
+   const order=D.filter(x=>x.b>0.005).sort((a,b)=>av?b.r-a.r:a.b-b.b);
+   for(const x of order){if(left<=0)break;const p=Math.min(left,x.b);x.b-=p;left-=p;}
+   D.forEach(x=>{if(x.b<=0.005&&!x.done)x.done=mo;});}
+  return {mo:mo,int:int,D:D};};
+ const a=run(extra),base=run(0);const date=m=>{const n=new Date();n.setMonth(n.getMonth()+m);return n.toLocaleDateString('en-US',{month:'long',year:'numeric'});};
+ const o=document.getElementById('out');o.style.display='block';
+ if(a.mo>=600){o.innerHTML='<b>With these payments the debt never gets paid off.</b> Raise the minimums or the extra payment.';return;}
+ o.innerHTML='<h2 style="font-weight:normal;margin-top:0">Debt free in <b>'+a.mo+' months</b> ('+date(a.mo)+')</h2>'+
+  '<p>Total interest: <b>$'+a.int.toFixed(0)+'</b>'+(base.mo<600?' &nbsp;·&nbsp; minimums only: '+base.mo+' months and $'+base.int.toFixed(0)+' interest. <b>You save $'+(base.int-a.int).toFixed(0)+' and '+(base.mo-a.mo)+' months.</b>':'')+'</p>'+
+  '<p>Payoff order:</p><ol>'+a.D.slice().sort((x,y)=>x.done-y.done).map(x=>'<li>'+x.n+' &mdash; paid off in month '+x.done+' ('+date(x.done)+')</li>').join('')+'</ol>';}
+</script>
+<h2 style="font-weight:normal">Snowball or avalanche?</h2>
+<p><b>Avalanche</b> (highest interest first) always costs the least interest. <b>Snowball</b> (smallest balance first) gives you quick wins, and many people find it easier to stick with. Try both above and see how big the difference really is for your debts: often it is small, and the method you keep doing is the one that works.</p>
+<p>Tip: print a debt payoff tracker and colour in a box for every payment. Seeing progress on paper keeps you going for the months it takes.</p>
+</div><div class="box"><div class="two"><div><img class="sample" src="/free-printable-monthly-budget-planner.jpg" alt="Free Printable Monthly Budget Planner 2027"></div>
+<div><b>Free printable: Monthly Budget worksheet</b><p>A simple one-page monthly budget: income, fixed and variable expenses, planned vs actual, and what is left over. Print one for every month and finally see where your money goes.</p><a class="btn dl" href="/free-printable-monthly-budget-planner.jpg" download>Download it free</a>
+<p>Want every page? The complete planner is $7 (US Letter + A4 PDF, instant download).</p><a class="btn buy" href="https://ydanx.gumroad.com/l/budget-planner-2027">Get the full planner - $7</a></div></div></div></main><footer><div class="w">Free printables for personal use. Full planners are sold as instant PDF downloads on <a href="https://ydanx.gumroad.com">our Gumroad shop</a>.<br>&copy; 2026 Zin Printables</div></footer></body></html>
